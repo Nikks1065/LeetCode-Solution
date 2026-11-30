@@ -1,19 +1,17 @@
 class Solution {
 public:
+    int solveDP(int n, vector<int> &dp) {
+        if(n==0 || n==1) {
+            return 1;
+        }
+        if(dp[n] != -1) {
+            return dp[n];
+        }
+        dp[n] = solveDP(n-1, dp) + solveDP(n-2, dp);
+        return dp[n];
+    }
     int climbStairs(int n) {
-        if (n <= 2) {
-            return n;
-        }
-
-        int a = 1;
-        int b = 2;
-
-        for (int i = 3; i <= n; i++) {
-            int c = a + b;
-            a = b;
-            b = c;
-        }
-
-        return b;
+        vector<int> dp(n+1, -1);
+        return solveDP(n, dp);
     }
 };
